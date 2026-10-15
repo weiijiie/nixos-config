@@ -280,6 +280,7 @@
                 mac-app-util.homeManagerModules.default
                 ./home/macos/programs.nix
                 ./home/macos/ghostty.nix
+                ./home/macos/karabiner.nix
                 ./home/mixpanel/macbook.nix
                 {
                   programs.git.settings.user = {
