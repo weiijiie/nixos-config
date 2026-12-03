@@ -133,6 +133,10 @@ in
             command gcloud "$@"
         fi
       }
+
+      # The system zshrc (nix-daemon.sh) puts ~/.nix-profile/bin back ahead
+      # of the launcher .zshenv placed first.
+      path=(${claudeLauncher}/bin $path)
     '';
 
     # The login shell is bash, so $SHELL is /bin/bash inside zsh too, and
