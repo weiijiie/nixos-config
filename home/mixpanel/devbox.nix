@@ -8,6 +8,21 @@
   pkgs,
   ...
 }:
+let
+  # Every devbox `claude` resolves here, ahead of the raw binary in
+  # ~/.local/bin. Subcommands reject session flags, so they get none.
+  claudeLauncher = pkgs.writeShellScriptBin "claude" ''
+    case "''${1:-}" in
+      agents|auth|doctor|install|mcp|plugin|plugins|setup-token|update|upgrade|rc|remote-control|auto-mode)
+        exec "$HOME/.local/bin/claude" "$@"
+        ;;
+    esac
+    if [ -d "$HOME/claude-sandbox" ]; then
+      set -- --add-dir "$HOME/claude-sandbox" "$@"
+    fi
+    exec ${config.programs.claude-code.finalPackage}/bin/claude "$@"
+  '';
+in
 {
   imports = [
     ../common.nix
@@ -56,6 +71,15 @@
   );
 
   programs.git.ignores = [ "/go/.editorconfig" ];
+
+  # The sandbox is a working copy, so a switch clones it once and never
+  # touches it after. A failed clone (gh not logged in yet) only warns.
+  home.activation.cloneClaudeSandbox = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -e "$HOME/claude-sandbox" ]; then
+      run ${pkgs.git}/bin/git clone https://github.com/weijie-mxpl/claude-sandbox.git "$HOME/claude-sandbox" \
+        || warnEcho "Could not clone claude-sandbox; run 'gh auth login' and switch again."
+    fi
+  '';
 
   # fff-mcp spawns one stdio server per `claude` process and does not exit when
   # its parent dies during headless/eval runs — the orphan (reparented to init)
@@ -116,6 +140,9 @@
     envExtra = lib.mkForce ''
       export SHELL=${config.programs.zsh.package}/bin/zsh
       source $HOME/analytics/.shellenv
+      # After .shellenv, which puts ~/.local/bin first, so every zsh,
+      # interactive or not, resolves `claude` to the launcher.
+      export PATH=${claudeLauncher}/bin:$PATH
     '';
 
     shellAliases = {
