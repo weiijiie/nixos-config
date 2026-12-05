@@ -7,6 +7,10 @@
     "Workspace.terminalFontPointSize" = 13.5;
   };
 
+  # The app's bundled server reads this file, and the app runs its actions for
+  # remote hosts' sessions too. Apply edits with `rex config reload`.
+  xdg.configFile."rex/init.lua".source = ../../dotfiles/rex/init.lua;
+
   # The rex CLI ships inside the app bundle and Rex exports its location only
   # to its own terminals, so outside Rex this is a no-op.
   programs.zsh.initContent = ''
