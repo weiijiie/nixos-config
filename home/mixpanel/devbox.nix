@@ -22,6 +22,21 @@ let
     fi
     exec ${config.programs.claude-code.finalPackage}/bin/claude "$@"
   '';
+
+  # Runs the profile's zsh, or the system bash when that zsh is gone. Login
+  # programs mark a login with a dash before the shell's name, which a script's
+  # interpreter never sees, so a call with no arguments counts as a login.
+  loginShellScript = pkgs.writeText "login-shell" ''
+    #!/bin/bash
+    zsh=${config.home.profileDirectory}/bin/zsh
+    if [ -x "$zsh" ]; then
+      if [ $# -eq 0 ]; then exec -a -zsh "$zsh"; fi
+      exec "$zsh" "$@"
+    fi
+    export SHELL=/bin/bash
+    if [ $# -eq 0 ]; then exec -a -bash /bin/bash; fi
+    exec /bin/bash "$@"
+  '';
 in
 {
   imports = [
@@ -83,6 +98,19 @@ in
   # A client connecting over SSH runs `rex` through a non-interactive shell,
   # whose PATH lacks the nix profile; Rex also looks in ~/.local/bin.
   home.file.".local/bin/rex".source = lib.getExe config.programs.rex.package;
+
+  # Login shells (SSH, every new Rex terminal) run the passwd shell, which only
+  # root can change; sudo needs no password on a devbox. The passwd shell is a
+  # copied file run by the system bash, so a broken nix profile degrades logins
+  # to bash instead of locking the account out.
+  home.activation.setLoginShell = lib.hm.dag.entryAfter [ "installPackages" ] ''
+    loginShell=${config.home.homeDirectory}/.local/libexec/login-shell
+    run install -D -m 0755 ${loginShellScript} "$loginShell"
+    if [ "$(/usr/bin/getent passwd ${config.home.username} | cut -d: -f7)" != "$loginShell" ]; then
+      run /usr/bin/sudo -n /usr/sbin/usermod -s "$loginShell" ${config.home.username} \
+        || warnEcho "Could not set the login shell to $loginShell."
+    fi
+  '';
 
   # The sandbox is a working copy, so a switch clones it once and never
   # touches it after. A failed clone (gh not logged in yet) only warns.
@@ -151,8 +179,8 @@ in
       path=(${claudeLauncher}/bin $path)
     '';
 
-    # The login shell is bash, so $SHELL is /bin/bash inside zsh too, and
-    # analytics/.shellenv picks its shell integration by $SHELL.
+    # analytics/.shellenv picks its shell integration by $SHELL, which a zsh
+    # started from bash inherits as bash.
     envExtra = lib.mkForce ''
       export SHELL=${config.programs.zsh.package}/bin/zsh
       source $HOME/analytics/.shellenv
