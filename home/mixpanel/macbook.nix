@@ -23,7 +23,9 @@
           AddKeysToAgent = "yes";
           ControlPath = "~/.ssh/ctrl/%C";
           ControlMaster = "auto";
-          ControlPersist = "yes";
+          # Bounded so that a master which came up without its forwards expires
+          # instead of handing that state to every later session on the host.
+          ControlPersist = "10m";
           ServerAliveInterval = 5;
           ServerAliveCountMax = 2;
         };
@@ -57,6 +59,9 @@
           HostName = "devbox-7700";
           User = "weijie_huang";
           ForwardAgent = true;
+          # Without this a port that fails to bind is only a warning, leaving a
+          # working shell whose forwards are silently dead.
+          ExitOnForwardFailure = true;
           LocalForward = [
             {
               bind.address = "localhost";
