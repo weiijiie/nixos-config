@@ -4,7 +4,7 @@
   # keys into the domain, so settings changed in the app's UI survive.
   targets.darwin.defaults."com.superlogical.rex" = {
     "Workspace.terminalFontName" = "CaskaydiaCove Nerd Font Mono";
-    "Workspace.terminalFontPointSize" = 13.5;
+    "Workspace.terminalFontPointSize" = 14.0;
   };
 
   # The app's bundled server reads this file, and the app runs its actions for
