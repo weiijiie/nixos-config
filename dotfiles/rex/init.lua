@@ -54,6 +54,29 @@ rex.action{
   end,
 }
 
+-- At the left or right edge of a tab there is no pane to move to, so focus
+-- moves to the previous or next tab instead. The app follows server-side pane
+-- focus but not server-side tab changes, so tabs change through its actions.
+local edge_tabs = { left = "client.tab.previous", right = "client.tab.next" }
+
+rex.action{
+  name = "focus_pane_or_tab",
+  title = "Focus Pane or Tab",
+  args = { direction = "string" },
+  run = function(ctx, args)
+    local before, err = rex.session.view{}
+    if err ~= nil then error(err, 0) end
+    local moved
+    moved, err = rex.session.focus_direction{ direction = args.direction, wrap = false }
+    if err ~= nil then error(err, 0) end
+    -- focus_direction leaves the revision unchanged when no pane lies that way.
+    local edge_tab = edge_tabs[args.direction]
+    if moved.revision == before.revision and edge_tab then
+      rex.client.queue(edge_tab)
+    end
+  end,
+}
+
 rex.bind("cmd+t", "new_tab")
 rex.bind("cmd+d", "split_pane", { direction = "right" })
 rex.bind("shift+cmd+right", "split_pane", { direction = "right" })
@@ -61,3 +84,7 @@ rex.bind("shift+cmd+left", "split_pane", { direction = "left" })
 rex.bind("shift+cmd+d", "split_pane", { direction = "down" })
 rex.bind("shift+cmd+down", "split_pane", { direction = "down" })
 rex.bind("shift+cmd+up", "split_pane", { direction = "up" })
+rex.bind("alt+h", "focus_pane_or_tab", { direction = "left" })
+rex.bind("alt+j", "focus_pane_or_tab", { direction = "down" })
+rex.bind("alt+k", "focus_pane_or_tab", { direction = "up" })
+rex.bind("alt+l", "focus_pane_or_tab", { direction = "right" })
