@@ -3,11 +3,11 @@
     "agent-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1780609817,
-        "narHash": "sha256-3VnmMSI+iC46/lZIVaTYMB1jfNx4Dwoqa4koOwFrWpw=",
+        "lastModified": 1787035721,
+        "narHash": "sha256-2nLJqmSYH5695dqwTSpMD7OyMq0fEldRKDoKpe3Za3U=",
         "owner": "openclaw",
         "repo": "agent-skills",
-        "rev": "9e9443b6462aee50bb5fc790c63b6678735cba20",
+        "rev": "ca100e60618fdee46cf277a1a5d48f8375632fc1",
         "type": "github"
       },
       "original": {
