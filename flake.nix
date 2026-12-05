@@ -79,6 +79,12 @@
     pre-commit-hooks = {
       url = "github:cachix/git-hooks.nix";
     };
+
+    # The channel URL; flake.lock records the immutable per-release URL.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

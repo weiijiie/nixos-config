@@ -26,6 +26,7 @@ in
 {
   imports = [
     ../common.nix
+    inputs.rex.homeManagerModules.default
   ];
 
   basePackages =
@@ -71,6 +72,17 @@ in
   );
 
   programs.git.ignores = [ "/go/.editorconfig" ];
+
+  # No services.rex: lingering is off on this box, so a user service would
+  # stop at the last logout. The server the first `rex` command starts stays
+  # in that login session instead, and logind leaves it running.
+  programs.rex.enable = true;
+  # ~/.ssh/config is provisioned, not home-manager's, so there is nowhere to
+  # include the guard.
+  programs.rex.sshGuard = false;
+  # A client connecting over SSH runs `rex` through a non-interactive shell,
+  # whose PATH lacks the nix profile; Rex also looks in ~/.local/bin.
+  home.file.".local/bin/rex".source = lib.getExe config.programs.rex.package;
 
   # The sandbox is a working copy, so a switch clones it once and never
   # touches it after. A failed clone (gh not logged in yet) only warns.
