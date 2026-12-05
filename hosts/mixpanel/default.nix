@@ -108,8 +108,6 @@
   # $ darwin-rebuild changelog
   system.stateVersion = 5;
 
-  system.keyboard.enableKeyMapping = true;
-  system.keyboard.remapCapsLockToEscape = true;
   system.defaults.NSGlobalDomain.ApplePressAndHoldEnabled = false;
 
   # The platform the configuration will be used on.
