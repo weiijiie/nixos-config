@@ -8,7 +8,8 @@ tool names, comments, prose in docs, and what you write in chat.
 - Plain words over jargon; don't coin terms the team doesn't already use.
   If a new term is unavoidable, define it once where it's introduced and
   name the symbols built on it consistently.
-- Never invent a shorthand for something the code already names. Name the
+- Never invent a shorthand for something the code or its config already
+  names, in test names as much as in code. Name the
   identifier and say what it does; a reader should not need the conversation
   to decode the phrase. Label a thing by its name, not by a symbol.
 - Plain language means avoiding jargon, not avoiding accurate common
@@ -61,6 +62,9 @@ pre-existing files just to comply.
 
 - Use if/else if for two-branch error or outcome classification. Reserve a
   tagless switch for three or more genuinely parallel cases.
+- Regenerate code (mocks, protos) with `go generate` through the package's
+  `go:generate` directive, never by calling the generator binary directly;
+  a generator run by hand can write a different header or output.
 
 ## Observability
 
@@ -89,3 +93,8 @@ pre-existing files just to comply.
   callers rely on (type assertions, status codes, retry semantics). Verify,
   don't assume.
 - Be skeptical of band-aids; understand the mechanism before accepting it.
+- When an optional decision depends on data the main path already parses,
+  derive it in that same pass so it cannot fail where the main path
+  succeeds. Don't add a second read or parse wrapped in a catch-all fallback.
+  Best-effort handling stays right for independent side effects (cache
+  writes, sends, cleanup).
