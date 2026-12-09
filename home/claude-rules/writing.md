@@ -32,14 +32,6 @@ and chat. Not to material you quote or transcribe verbatim.
   whether it is known, raise it as a question, not the lead.
 - For a doc or talk the user will present as their own, match the voice and
   section structure of a doc they wrote (find one or ask) before publishing.
-- In a talk, or in findings the user must vet on a deadline, lead with the
-  two or three points that carry the message and hold the rest until asked.
-  Give each talk section one assertion headline, named by its subject, and
-  one diagram; keep detail in talking points, never full gap lists or
-  milestone tables.
-- In a write-up answering a colleague's suggestion, lead with the result that
-  proves the point. Don't call out that their exact proposal did worse for a
-  reason unrelated to the question.
 - Cite code by the shortest unambiguous path: a bare filename when it is
   unique in context, a repo-relative path when several packages share the
   name (views.py, client.go).

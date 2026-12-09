@@ -93,8 +93,3 @@ pre-existing files just to comply.
   callers rely on (type assertions, status codes, retry semantics). Verify,
   don't assume.
 - Be skeptical of band-aids; understand the mechanism before accepting it.
-- When an optional decision depends on data the main path already parses,
-  derive it in that same pass so it cannot fail where the main path
-  succeeds. Don't add a second read or parse wrapped in a catch-all fallback.
-  Best-effort handling stays right for independent side effects (cache
-  writes, sends, cleanup).

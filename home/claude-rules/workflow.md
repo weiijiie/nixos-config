@@ -47,10 +47,6 @@
   Only land on an existing PR's branch when the user names it. When a
   scratch edit turns out to be a real fix, move it to such a branch in the
   same turn; don't leave it uncommitted on the default-branch checkout.
-- Keep work on one PR or ticket to that one. When fixing its review or
-  reporting what remains, change and report only it. Name a sibling or
-  follow-up only where this change forces a change there, labeled as that
-  one's work, and offer to mirror fixes into it in one line at most.
 - Don't couple a PR onto an open one just because the two touch the same
   files. An observability or metrics change ships separately from a behavior
   fix unless one genuinely needs the other's code.

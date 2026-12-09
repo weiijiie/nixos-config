@@ -9,6 +9,3 @@ don't offer to send it.
 Ambiguity means ask; a question about whether to act ("should we get review on
 this?") is not an instruction to act. An approval covers only the message it
 was given for.
-
-A personal reminder for the user defaults to a scheduled Slack DM to
-themselves, sent at the time they name.
