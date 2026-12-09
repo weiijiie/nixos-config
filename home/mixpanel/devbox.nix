@@ -174,8 +174,8 @@ in
         fi
       }
 
-      # The system zshrc (nix-daemon.sh) puts ~/.nix-profile/bin back ahead
-      # of the launcher .zshenv placed first.
+      # ~/.gcpdevbox puts its own entries ahead of the launcher .zshenv placed
+      # first.
       path=(${claudeLauncher}/bin $path)
     '';
 
@@ -184,6 +184,12 @@ in
     envExtra = lib.mkForce ''
       export SHELL=${config.programs.zsh.package}/bin/zsh
       source $HOME/analytics/.shellenv
+      # The system zshrc loads the nix profile only for interactive shells, so
+      # `ssh devbox CMD` needs it here. It runs once per shell, which makes the
+      # zshrc's later call a no-op.
+      if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+        . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+      fi
       # After .shellenv, which puts ~/.local/bin first, so every zsh,
       # interactive or not, resolves `claude` to the launcher.
       export PATH=${claudeLauncher}/bin:$PATH
