@@ -18,7 +18,8 @@ let
         ;;
     esac
     if [ -d "$HOME/claude-sandbox" ]; then
-      set -- --add-dir "$HOME/claude-sandbox" "$@"
+      # --add-dir takes a list; the = form ends it so a prompt stays a prompt.
+      set -- --add-dir="$HOME/claude-sandbox" "$@"
     fi
     exec ${config.programs.claude-code.finalPackage}/bin/claude "$@"
   '';
