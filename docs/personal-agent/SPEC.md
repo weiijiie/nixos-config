@@ -201,7 +201,7 @@ Decision deferred with a concrete scoping task (Phase 2): trial exe.dev as a **s
 - [x] Acceptance test: phone edit reached hub and laptop, and snapshot `c810573` carries the diff. Ran with WSL up; see the laptop item for the WSL-stopped caveat.
 
 ### Phase 1 — Agent core (target: end of week 2; **the habit loop ships here**)
-- [ ] Vault skeleton per §5; write AGENTS.md v1.
+- [x] Vault skeleton per §5; write AGENTS.md v1.
 - [ ] Hermes on hub (pinned in flake), Claude transport, Telegram gateway locked to my user ID; skills approval-gated.
 - [ ] `/log` capture → daily note.
 - [ ] End-of-day distillation job (chat + journal → synthesis section + tags/links + task extraction).
